@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan Semanal — Kay Board</title>
+    <link rel="icon" href="assets/img/nota.png" type="image/png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/weekly.css">
+    <link rel="stylesheet" href="css/settings.css">
+    <script>
+        (function() {
+            try {
+                const s = JSON.parse(localStorage.getItem('kiroSettings') || '{}');
+                const root = document.documentElement;
+                if (s.darkMode) {
+                    root.style.setProperty('--bg-from', '#1c1c36');
+                    root.style.setProperty('--bg-to', '#16213e');
+                    root.style.setProperty('--wave-color', '#2a2a4a');
+                    root.classList.add('dark-mode-early');
+                } else {
+                    const COLORS = {
+                        default: ['#ebebebff','#e1dae9ff','#cfcfcfc5'],
+                        pink:    ['#f8c7cfff','#f5afbeff','#ffccd5'],
+                        blue:    ['#c1d2f7ff','#b2c7faff','#98b6eeff'],
+                        orange:  ['#fcccb9ff','#fdc0aaff','#f7ae8cff']
+                    };
+                    const c = COLORS[s.systemColor] || COLORS.default;
+                    root.style.setProperty('--bg-from', c[0]);
+                    root.style.setProperty('--bg-to', c[1]);
+                    root.style.setProperty('--wave-color', c[2]);
+                }
+            } catch(e) {}
+        })();
+    </script>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h2 class="sidebar-title">Menú</h2>
+            <button id="closeSidebar" class="sidebar-close">✕</button>
+        </div>
+        <nav class="sidebar-nav">
+             <button class="sidebar-item" onclick="window.location.href='index.html'">
+                <span class="sidebar-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="22px" viewBox="0 -960 960 960" width="22px" fill="currentColor"><path d="M120-120v-720h720v720H120Zm80-400h560v-240H200v240Zm213 80v240h134v-240H413Zm-213 0v240h133v-240H200Zm347 240h133v-240H547v240Z"/></svg>
+                </span>
+                <span class="sidebar-text">Modo Tabla</span>
+            </button>
+            <button class="sidebar-item" data-action="settings">
+                <span class="sidebar-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="22px" viewBox="0 -960 960 960" width="22px" fill="currentColor"><path d="m370-80-16-128q-13-5-24.5-12T307-235l-119 50L78-375l103-78q-1-7-1-13.5v-27q0-6.5 1-13.5L78-585l110-190 119 50q11-8 23-15t24-12l16-128h220l16 128q13 5 24.5 12t22.5 15l119-50 110 190-103 78q1 7 1 13.5v27q0 6.5-2 13.5l103 78-110 190-118-50q-11 8-23 15t-24 12L590-80H370Zm70-80h79l14-106q31-8 57.5-23.5T639-327l99 41 39-68-86-65q5-14 7-29.5t2-31.5q0-16-2-31.5t-7-29.5l86-65-39-68-99 42q-22-23-48.5-38.5T533-694l-13-106h-79l-14 106q-31 8-57.5 23.5T321-633l-99-41-39 68 86 64q-5 15-7 30t-2 32q0 16 2 31t7 30l-86 65 39 68 99-42q22 23 48.5 38.5T427-266l13 106Zm42-180q58 0 99-41t41-99q0-58-41-99t-99-41q-59 0-99.5 41T342-480q0 58 40.5 99t99.5 41Zm-2-140Z"/></svg>
+                </span>
+                <span class="sidebar-text">Configuración</span>
+            </button>
+            <button class="sidebar-item" data-action="weekly">
+                <span class="sidebar-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="22px" viewBox="0 -960 960 960" width="22px" fill="currentColor"><path d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Zm280 240q-17 0-28.5-11.5T440-440q0-17 11.5-28.5T480-480q17 0 28.5 11.5T520-440q0 17-11.5 28.5T480-400Zm-160 0q-17 0-28.5-11.5T280-440q0-17 11.5-28.5T320-480q17 0 28.5 11.5T360-440q0 17-11.5 28.5T320-400Zm320 0q-17 0-28.5-11.5T600-440q0-17 11.5-28.5T640-480q17 0 28.5 11.5T680-440q0 17-11.5 28.5T640-400ZM480-240q-17 0-28.5-11.5T440-280q0-17 11.5-28.5T480-320q17 0 28.5 11.5T520-280q0 17-11.5 28.5T480-240Zm-160 0q-17 0-28.5-11.5T280-280q0-17 11.5-28.5T320-320q17 0 28.5 11.5T360-280q0 17-11.5 28.5T320-240Zm320 0q-17 0-28.5-11.5T600-280q0-17 11.5-28.5T640-320q17 0 28.5 11.5T680-280q0 17-11.5 28.5T640-240Z"/></svg>
+                </span>
+                <span class="sidebar-text">Plan Semanal</span>
+            </button>
+        </nav>
+    </aside>
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <div class="app">
+        <header class="header">
+            <div class="header-left">
+                <button id="menuBtn" class="btn-icon menu-btn">☰</button>
+                  <h1><div class="logo"></div>Kay Board</h1>
+            </div>
+            <button id="addWeeklyTaskBtn" class="btn-primary">+ Añadir Tarea</button>
+        </header>
+        <div class="weekly-board" id="weeklyBoard"></div>
+    </div>
+
+    <!-- Modal -->
+    <div id="modalOverlay" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modalTitle" class="modal-title"></h2>
+                <button id="modalClose" class="modal-close">✕</button>
+            </div>
+            <div class="modal-body">
+                <p id="modalMessage" class="modal-message"></p>
+                <select id="modalDaySelect" class="modal-input" style="display:none">
+                    <option value="">-- Selecciona un día --</option>
+                    <option value="lunes">Lunes</option>
+                    <option value="martes">Martes</option>
+                    <option value="miercoles">Miércoles</option>
+                    <option value="jueves">Jueves</option>
+                    <option value="viernes">Viernes</option>
+                    <option value="sabado">Sábado</option>
+                    <option value="domingo">Domingo</option>
+                </select>
+                <input type="text" id="modalInput" class="modal-input" placeholder="">
+            </div>
+            <div class="modal-footer">
+                <button id="modalCancel" class="btn-secondary">Cancelar</button>
+                <button id="modalConfirm" class="btn-primary">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background Wave -->
+    <div class="bg-wave">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
+            <path fill="#cfcbcbda" fill-opacity="1" d="M0,128L20,112C40,96,80,64,120,85.3C160,107,200,181,240,197.3C280,213,320,171,360,181.3C400,192,440,256,480,250.7C520,245,560,171,600,122.7C640,75,680,53,720,64C760,75,800,117,840,128C880,139,920,117,960,144C1000,171,1040,245,1080,229.3C1120,213,1160,107,1200,85.3C1240,64,1280,128,1320,144C1360,160,1400,128,1420,112L1440,96L1440,320L1420,320C1400,320,1360,320,1320,320C1280,320,1240,320,1200,320C1160,320,1120,320,1080,320C1040,320,1000,320,960,320C920,320,880,320,840,320C800,320,760,320,720,320C680,320,640,320,600,320C560,320,520,320,480,320C440,320,400,320,360,320C320,320,280,320,240,320C200,320,160,320,120,320C80,320,40,320,20,320L0,320Z"></path>
+        </svg>
+    </div>
+
+    <script src="js/weekly.js"></script>
+    <script src="js/settings.js"></script>
+</body>
+</html>

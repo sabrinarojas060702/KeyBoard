@@ -1,0 +1,322 @@
+/* CSS Variables para theming */
+:root {
+    --card-font-size: 14px;
+    --bg-from: #667eea;
+    --bg-to: #764ba2;
+    --wave-color: #a2d9ff;
+}
+
+body {
+    background: linear-gradient(135deg, var(--bg-from) 0%, var(--bg-to) 100%) !important;
+    min-height: 100vh;
+}
+
+.bg-wave svg path {
+    fill: var(--wave-color) !important;
+}
+
+/* Aplicar font-size a las cartas */
+.task-card .task-text,
+.weekly-card .weekly-card-text {
+    font-size: var(--card-font-size);
+}
+
+/* dark-mode-early: aplicado antes del primer paint para evitar parpadeo */
+html.dark-mode-early body,
+body.dark-mode {
+    background: linear-gradient(135deg, #1c1c36 0%, #16213e 100%) !important;
+}
+
+html.dark-mode-early .header,
+html.dark-mode-early .column,
+html.dark-mode-early .task-card,
+html.dark-mode-early .weekly-card,
+html.dark-mode-early .weekly-board,
+html.dark-mode-early .sidebar {
+    background: #1e1e2e !important;
+    color: #e6eaf8 !important;
+}
+
+html.dark-mode-early .sidebar-item {
+    background: #2a2a3e !important;
+    color: #cdd6f4 !important;
+    border: 1px solid #3a3a5c !important;
+}
+body.dark-mode .header,
+body.dark-mode .sidebar,
+body.dark-mode .modal,
+body.dark-mode .weekly-board {
+    background: #1e1e2e !important;
+    color: #cdd6f4;
+}
+
+/* Columnas: color manejado por JS según dark mode */
+body.dark-mode .column {
+    color: #cdd6f4;
+}
+
+/* Tarjetas con color personalizado: oscurecer fondo en dark mode, texto siempre legible */
+body.dark-mode .task-card:not(.color-default),
+body.dark-mode .weekly-card:not(.color-default) {
+    filter: brightness(0.55) saturate(0.8);
+}
+
+body.dark-mode .task-card:not(.color-default) .task-text,
+body.dark-mode .task-card:not(.color-default) .task-delete,
+body.dark-mode .weekly-card:not(.color-default) .weekly-card-text,
+body.dark-mode .weekly-card:not(.color-default) .weekly-card-delete {
+    
+    color: #ffffff !important;
+}
+
+/* Tarjetas: solo oscurecer las que tienen el color default (blanco) */
+body.dark-mode .task-card,
+body.dark-mode .weekly-card {
+    color: #f7f8fd;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+}
+
+body.dark-mode .task-card.color-default,
+body.dark-mode .weekly-card.color-default {
+    background: #2a2a3e !important;
+}
+
+body.dark-mode .column-title,
+body.dark-mode .task-text,
+body.dark-mode .weekly-card-text,
+body.dark-mode .header h1,
+body.dark-mode .sidebar-title,
+body.dark-mode .sidebar-item,
+body.dark-mode .day-header,
+body.dark-mode .modal-title,
+body.dark-mode .modal-message,
+body.dark-mode .settings-label {
+    color: #d9dff3 !important;
+    background-color: #979aa300;
+}
+
+body.dark-mode .column-header {
+    border-bottom-color: #313244 !important;
+}
+
+body.dark-mode .day-column {
+    border-right-color: #313244 !important;
+}
+
+body.dark-mode .add-task-btn {
+    background: #313244;
+    border-color: #45475a;
+    color: #cdd6f4;
+}
+
+body.dark-mode .add-task-box {
+    background: #313244;
+    border-color: #45475a;
+}
+
+body.dark-mode .sidebar-item {
+    background: #2a2a3e !important;
+    color: #cdd6f4 !important;
+    border: 1px solid #3a3a5c !important;
+}
+
+body.dark-mode .sidebar-item:hover {
+    background: #35355a !important;
+}
+
+body.dark-mode .sidebar-icon,
+body.dark-mode .sidebar-text,
+body.dark-mode .sidebar-title,
+body.dark-mode .sidebar-close {
+    color: #cdd6f4 !important;
+}
+
+/* Settings modal */
+.settings-modal {
+    min-width: 440px;
+    max-width: 500px;
+}
+
+.settings-section {
+    margin-bottom: 24px;
+}
+
+.settings-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #718096;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 12px;
+}
+
+.settings-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* Font buttons */
+.font-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 10px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 700;
+    color: #2d3748;
+    flex: 1;
+}
+
+.font-btn small {
+    font-size: 10px;
+    font-weight: 400;
+    color: #a0aec0;
+}
+
+.font-btn[data-font="small"]  { font-size: 14px; }
+.font-btn[data-font="medium"] { font-size: 18px; }
+.font-btn[data-font="large"]  { font-size: 22px; }
+.font-btn[data-font="xlarge"] { font-size: 26px; }
+
+.font-btn:hover,
+.font-btn.active {
+    border-color: #667eea;
+    background: #f0f4ff;
+    color: #667eea;
+}
+
+/* Dark mode toggle */
+.dark-toggle-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    font-size: 15px;
+    font-weight: 600;
+    color: #2d3748;
+    cursor: pointer;
+}
+
+.toggle-wrap {
+    position: relative;
+    width: 48px;
+    height: 26px;
+}
+
+.toggle-wrap input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    inset: 0;
+    background: #cbd5e0;
+    border-radius: 26px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.toggle-slider::before {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    left: 3px;
+    top: 3px;
+    background: white;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.toggle-wrap input:checked + .toggle-slider {
+    background: #667eea;
+}
+
+.toggle-wrap input:checked + .toggle-slider::before {
+    transform: translateX(22px);
+}
+
+/* System color buttons */
+.color-row {
+    gap: 10px;
+}
+
+.sys-color-btn {
+    flex: 1;
+    height: 56px;
+    border-radius: 10px;
+    border: 3px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 6px;
+}
+
+.sys-color-btn span {
+    font-size: 11px;
+    font-weight: 700;
+    color: white;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+.sys-color-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+}
+
+.sys-color-btn.active {
+    border-color: #2d3748;
+    box-shadow: 0 0 0 2px white, 0 0 0 4px #2d3748;
+}
+
+@media (max-width: 500px) {
+    .settings-modal { min-width: 90vw; }
+}
+
+/* Empty state */
+.empty-state {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 80px 20px;
+    width: 100%;
+}
+
+.empty-state-week {
+    min-height: 60vh;
+}
+
+.empty-icon {
+    fill: rgba(255,255,255,0.35);
+    filter: drop-shadow(0 2px 8px rgba(0,0,0,0.1));
+}
+
+.empty-text {
+    font-size: 20px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.3px;
+}
+
+/* Dark mode: iconos y texto más visibles sobre fondo oscuro */
+body.dark-mode .empty-icon {
+    fill: rgba(205, 214, 244, 0.25);
+}
+
+body.dark-mode .empty-text {
+    color: rgba(205, 214, 244, 0.3);
+}
